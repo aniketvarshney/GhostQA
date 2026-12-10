@@ -1,5 +1,19 @@
 # Deploy GhostQA
 
+## Render reviewer demo
+
+In the [Render dashboard](https://dashboard.render.com/), create a **Blueprint** and select this repository. The root `render.yaml` provisions a free Docker web service and Render Postgres. Generate a password hash locally and paste the hash into the Blueprint prompt for `GHOSTQA_DEMO_PASSWORD_HASH`.
+
+```bash
+docker run --rm -it caddy:2-alpine caddy hash-password
+```
+
+Open the service’s `onrender.com` HTTPS URL when Render marks it live. Sign in as `reviewer` with the password you chose and click **Run demo test**. The expected finding is **Advertised page failed to load**, with HTTP 404 evidence. The hosted setup runs only the bundled Workshop in deterministic mode.
+
+The free service sleeps when idle. Render's free database expires after 30 days, and the web service's ephemeral filesystem can lose screenshots on restart or redeploy. [Render free-tier limits](https://render.com/docs/free)
+
+## Docker Compose on a VM
+
 This Compose stack serves GhostQA over HTTPS with a password-protected login. In private mode it includes the full testing form and accepts URLs on your hostname allowlist. Only Caddy publishes ports. PostgreSQL, the testing API, and Workshop stay inside the stack.
 
 Use a Docker-capable VM and point a DNS name such as `ghostqa.example.com` at it. Allow incoming TCP ports 80 and 443 so Caddy can issue a public TLS certificate. [Caddy automatic HTTPS](https://caddyserver.com/docs/automatic-https)

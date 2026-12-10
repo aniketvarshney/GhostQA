@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: ghostqa-reviewer
+    runtime: docker
+    plan: free
+    dockerfilePath: ./deploy/render.Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: GHOSTQA_DATABASE_URL
+        fromDatabase:
+          name: ghostqa-reviewer-db
+          property: connectionString
+      - key: GHOSTQA_DEMO_PASSWORD_HASH
+        sync: false
+
+databases:
+  - name: ghostqa-reviewer-db
+    plan: free
+    ipAllowList: []

@@ -31,7 +31,7 @@ Start a deterministic run at `http://host.docker.internal:8501` with exploration
 
 ## Deploy GhostQA
 
-Use the [deployment guide](deploy/README.md) to run the full dashboard behind HTTPS and a private login. Choose approved target hostnames in the deployment environment. A separate Workshop-only profile is available for a shared recruiter demo.
+The deployment guide covers a password-protected Workshop demo on Render and a full dashboard on a Docker VM. [Deployment guide](deploy/README.md)
 
 ## Architecture
 
