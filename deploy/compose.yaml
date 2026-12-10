@@ -1,0 +1,81 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ghostqa
+      POSTGRES_USER: ghostqa
+      POSTGRES_PASSWORD: ${GHOSTQA_DB_PASSWORD:?Set the demo database password}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ghostqa -d ghostqa"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  backend:
+    image: ${GHOSTQA_BACKEND_IMAGE:-ghostqa-demo-backend:local}
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      GHOSTQA_DATABASE_URL: postgresql+asyncpg://ghostqa:${GHOSTQA_DB_PASSWORD:?Set the demo database password}@db:5432/ghostqa
+      GHOSTQA_CORS_ORIGINS: '["${GHOSTQA_DEMO_ORIGIN:?Set the HTTPS origin}"]'
+      GHOSTQA_DEMO_ONLY: ${GHOSTQA_DEMO_ONLY:-true}
+      GHOSTQA_DEMO_ALLOW_AI: ${GHOSTQA_DEMO_ALLOW_AI:-false}
+      GHOSTQA_DEMO_DAILY_RUNS: ${GHOSTQA_DEMO_DAILY_RUNS:-20}
+      GHOSTQA_GROQ_API_KEY: ${GHOSTQA_GROQ_API_KEY:-}
+      GHOSTQA_ALLOWED_HOSTS: '${GHOSTQA_ALLOWED_HOSTS:-["127.0.0.1"]}'
+      GHOSTQA_DEV_LOOPBACK: "false"
+      GHOSTQA_ALLOW_WORKSHOP_LOOPBACK: "true"
+      GHOSTQA_MAX_REQUESTS: ${GHOSTQA_MAX_REQUESTS:-8}
+      GHOSTQA_MAX_TOKENS: ${GHOSTQA_MAX_TOKENS:-12000}
+      GHOSTQA_CONCURRENCY: "1"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).close()"]
+      interval: 4s
+      retries: 15
+    volumes:
+      - run-artifacts:/app/artifacts
+    shm_size: 512mb
+    init: true
+
+  demo:
+    image: ${GHOSTQA_BACKEND_IMAGE:-ghostqa-demo-backend:local}
+    pull_policy: never
+    restart: unless-stopped
+    command: ["uvicorn", "benchmarks.demo:app", "--host", "127.0.0.1", "--port", "8765", "--no-access-log"]
+    network_mode: "service:backend"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  web:
+    image: ghostqa-demo-web:local
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        GHOSTQA_DEMO_ONLY: ${GHOSTQA_DEMO_ONLY:-true}
+        GHOSTQA_DEMO_ALLOW_AI: ${GHOSTQA_DEMO_ALLOW_AI:-false}
+    restart: unless-stopped
+    environment:
+      GHOSTQA_DEMO_SITE: ${GHOSTQA_DEMO_SITE:?Set the hostname}
+      GHOSTQA_ACCESS_USER: ${GHOSTQA_ACCESS_USER:-reviewer}
+      GHOSTQA_DEMO_PASSWORD_HASH: ${GHOSTQA_DEMO_PASSWORD_HASH:?Set the access password hash}
+    depends_on: [demo]
+    ports:
+      - "${GHOSTQA_BIND_ADDRESS:-0.0.0.0}:${GHOSTQA_HTTP_PORT:-80}:80"
+      - "${GHOSTQA_BIND_ADDRESS:-0.0.0.0}:${GHOSTQA_HTTPS_PORT:-443}:443"
+    volumes:
+      - caddy-data:/data
+
+volumes:
+  postgres-data:
+  run-artifacts:
+  caddy-data:

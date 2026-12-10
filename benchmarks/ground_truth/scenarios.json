@@ -1,0 +1,22 @@
+[
+  {"id":"guide","defect":"navigation","description":"Public setup guide points to a missing page."},
+  {"id":"total","defect":"contract","description":"Two $12 items display a $20 total."},
+  {"id":"preview","defect":"runtime","description":"The preview button raises an uncaught exception."},
+  {"id":"catalog","defect":"api","description":"Catalog reads return HTTP 503."},
+  {"id":"image","defect":"image","description":"The visible cover image fails to load."},
+  {"id":"board","defect":"overflow","description":"The whiteboard extends beyond the mobile document."},
+  {"id":"wizard","defect":"navigation","description":"Continuing setup redirects to a missing step."},
+  {"id":"quantity","defect":"quantity_constraint","description":"The quantity control accepts zero even though the UI says the minimum is one."},
+  {"id":"layout","defect":"overlap","description":"The previous and next week controls overlap."},
+  {"id":"help","defect":null,"description":"The help link opens a working FAQ."},
+  {"id":"faq","defect":null,"description":"FAQ content renders normally."},
+  {"id":"search","defect":null,"description":"Search can legitimately return no results."},
+  {"id":"discount","defect":null,"description":"A 10% discount on $20 displays $18."},
+  {"id":"warning","defect":null,"description":"An optional-profile warning is a benign application message."},
+  {"id":"form","defect":null,"description":"Email is required and the browser validates it."},
+  {"id":"tabs","defect":null,"description":"Details stay hidden until the user opens the panel."},
+  {"id":"login","defect":null,"description":"Sandbox credentials are accepted and invalid credentials are rejected."},
+  {"id":"empty","defect":null,"description":"A new account has no recent projects."},
+  {"id":"stock","defect":null,"description":"A 404 application response is handled as an empty stock state."},
+  {"id":"filters","defect":null,"description":"Clear filters is disabled when no filter is active."}
+]

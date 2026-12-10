@@ -1,0 +1,25 @@
+https://{$GHOSTQA_DEMO_SITE} {
+	basic_auth {
+		{$GHOSTQA_ACCESS_USER} {$GHOSTQA_DEMO_PASSWORD_HASH}
+	}
+
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy no-referrer
+		Cache-Control "private, no-store"
+	}
+
+	@api path /api/* /health /docs /docs/* /openapi.json
+	handle @api {
+		reverse_proxy backend:8000 {
+			header_up -Authorization
+		}
+	}
+
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}

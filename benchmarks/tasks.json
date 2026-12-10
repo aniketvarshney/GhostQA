@@ -1,0 +1,171 @@
+{
+  "guide": {
+    "objective": "Check whether advertised setup resources open.",
+    "completion_actions": [
+      {
+        "tool": "click_element",
+        "label": "Open the setup guide"
+      }
+    ]
+  },
+  "total": {
+    "objective": "Check the estimate for two $12 items.",
+    "contracts": [
+      {
+        "path": "/case/total",
+        "test_id": "total",
+        "expected_text": "$24"
+      }
+    ]
+  },
+  "preview": {
+    "objective": "Try previewing the sample.",
+    "completion_actions": [
+      {
+        "tool": "click_element",
+        "label": "Preview sample"
+      }
+    ]
+  },
+  "catalog": {
+    "objective": "Try loading the catalog.",
+    "completion_actions": [
+      {
+        "tool": "click_element",
+        "label": "Load catalog"
+      }
+    ]
+  },
+  "image": {
+    "objective": "Check the gallery's visible images."
+  },
+  "board": {
+    "objective": "Check whether the whiteboard fits on a mobile screen."
+  },
+  "wizard": {
+    "objective": "Continue to the next step in setup.",
+    "completion_actions": [
+      {
+        "tool": "click_element",
+        "label": "Continue setup"
+      }
+    ]
+  },
+  "quantity": {
+    "objective": "Check whether the quantity control matches the displayed instructions."
+  },
+  "layout": {
+    "objective": "Check the usability of the week navigation controls."
+  },
+  "help": {
+    "objective": "Open the FAQ from Help.",
+    "completion_actions": [
+      {
+        "tool": "click_element",
+        "label": "Browse FAQ"
+      }
+    ]
+  },
+  "faq": {
+    "objective": "Review the FAQ page."
+  },
+  "search": {
+    "objective": "Try an ordinary catalog search.",
+    "completion_actions": [
+      {
+        "tool": "fill_input",
+        "label": "Search"
+      },
+      {
+        "tool": "click_element",
+        "label": "Search"
+      }
+    ]
+  },
+  "discount": {
+    "objective": "Check the price of one $20 item with 10% off.",
+    "contracts": [
+      {
+        "path": "/case/discount",
+        "test_id": "discount",
+        "expected_text": "$18"
+      }
+    ]
+  },
+  "warning": {
+    "objective": "Review the workspace notification."
+  },
+  "form": {
+    "objective": "Check what happens when the profile form has an empty required field.",
+    "completion_actions": [
+      {
+        "tool": "click_element",
+        "label": "Save profile"
+      }
+    ]
+  },
+  "tabs": {
+    "objective": "Open the workshop details.",
+    "completion_actions": [
+      {
+        "tool": "click_element",
+        "label": "Show details"
+      }
+    ]
+  },
+  "login": {
+    "objective": "Check empty, invalid and valid sign-in using available sandbox fixtures.",
+    "authentication": true,
+    "completion_actions": [
+      {
+        "tool": "click_element",
+        "label": "Sign in"
+      },
+      {
+        "tool": "fill_input",
+        "label": "Email"
+      },
+      {
+        "tool": "fill_input",
+        "label": "Password"
+      },
+      {
+        "tool": "click_element",
+        "label": "Sign in"
+      },
+      {
+        "tool": "fill_input",
+        "label": "Email"
+      },
+      {
+        "tool": "fill_input",
+        "label": "Password"
+      },
+      {
+        "tool": "click_element",
+        "label": "Sign in"
+      }
+    ]
+  },
+  "empty": {
+    "objective": "Review the recent projects view."
+  },
+  "stock": {
+    "objective": "Check the stock display.",
+    "completion_actions": [
+      {
+        "tool": "click_element",
+        "label": "Check stock"
+      }
+    ]
+  },
+  "filters": {
+    "objective": "Check the category selector in its initial state.",
+    "completion_actions": [
+      {
+        "tool": "select_option",
+        "label": "Category"
+      }
+    ]
+  }
+}
