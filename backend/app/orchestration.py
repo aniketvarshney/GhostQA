@@ -343,6 +343,7 @@ class Workflow:
                     "name, email, search, invalid-email, empty, number, invalid-user, "
                     "invalid-password, test-user, test-password. Use complete when a scenario "
                     "has been exercised, or replan when new evidence changes priorities. "
+                    "Use the selected flag on dropdown options to verify the current selection. "
                     "Avoid repeating a workflow already covered by a confirmed finding. "
                     "Use a short action label as reason, without internal reasoning. If the "
                     "current page suggests a functional mismatch, optionally provide a concern "

@@ -44,6 +44,13 @@ async def repeated_headers():
     return response
 
 
+@app.get("/__test__/dropdown")
+async def dropdown():
+    return HTMLResponse(
+        '<select aria-label="Delivery"><option>Standard</option><option>Express</option></select>'
+    )
+
+
 @app.api_route("/__test__/catalog", methods=["GET", "OPTIONS", "PUT"])
 async def cross_origin_catalog(request: Request):
     headers = {

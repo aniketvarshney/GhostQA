@@ -49,6 +49,22 @@ async def test_real_browser_tools(demo, tmp_path):
         assert not (await tools.run(action("navigate", "https://example.com"))).ok
 
 
+async def test_dropdown_observation_reflects_selection(demo, tmp_path):
+    scope = await Scope.create(demo, [], settings())
+    async with chromium() as browser, isolated(browser, scope, (390, 844)) as session:
+        tools = BrowserTools(session, tmp_path)
+        assert (await tools.run(action("navigate", f"{demo}/__test__/dropdown"))).ok
+        dropdown = (await tools.observation())["elements"][0]
+        assert [option["label"] for option in dropdown["options"] if option["selected"]] == [
+            "Standard"
+        ]
+        assert (await tools.run(action("select_option", "Express", dropdown["ref"]))).ok
+        dropdown = (await tools.observation())["elements"][0]
+        assert [option["label"] for option in dropdown["options"] if option["selected"]] == [
+            "Express"
+        ]
+
+
 async def test_redirect_and_approval(demo, tmp_path):
     scope = await Scope.create(demo, [], settings())
     async with chromium() as browser, isolated(browser, scope, (390, 844)) as session:

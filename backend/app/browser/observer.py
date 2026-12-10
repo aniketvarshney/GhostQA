@@ -41,7 +41,8 @@ SCAN = """() => {
             visible: visible(el), submit: !!el.form &&
               (el.type === 'submit' || el.type === 'image'),
             options: Array.from(el.options || []).slice(0, 12).map(option =>
-                ({label: option.label.slice(0, 80), disabled: option.disabled}))
+                ({label: option.label.slice(0, 80), disabled: option.disabled,
+                    selected: option.selected}))
         }))
     };
 }"""
