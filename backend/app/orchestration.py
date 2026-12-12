@@ -650,9 +650,10 @@ class Workflow:
         self.state.update(state)
         if not self.state["candidates"]:
             return self.snapshot()
+        replay_enabled = self.request.mode == "routed" or self.settings.demo_only
         reproduced, attempt, evidence = (
             await self.reproduce()
-            if self.request.mode == "routed"
+            if replay_enabled
             else (
                 set(),
                 "isolated replay disabled for this baseline",
@@ -734,7 +735,7 @@ class Workflow:
                 "attempts": [
                     {
                         "result": "reproduced" if matched else attempt,
-                        "attempted": self.request.mode == "routed"
+                        "attempted": replay_enabled
                         and not attempt.startswith("replay unavailable"),
                         "screenshot": evidence if matched else None,
                     }

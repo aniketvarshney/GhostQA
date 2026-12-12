@@ -144,6 +144,38 @@ async def test_langgraph_replay(demo, tmp_path):
     assert any(kind == "observation" and detail["screenshot"] for kind, detail in events)
 
 
+async def test_workshop_demo_replays_broken_guide_without_ai(demo, tmp_path, monkeypatch):
+    from backend.app.orchestration import Workflow
+    from backend.app.security import origin, parse_url
+
+    monkeypatch.setattr("backend.app.security.WORKSHOP_DEMO_ORIGIN", origin(parse_url(demo)))
+    config = settings()
+    config.demo_only = True
+    config.allow_workshop_loopback = True
+    config.artifacts = tmp_path
+    request = RunRequest(
+        url=f"{demo}/case/guide",
+        authorized=True,
+        mode="deterministic",
+        objective="Open the advertised setup guide and check whether it loads.",
+        max_steps=6,
+    )
+    scope = await Scope.create(request.url, [], config)
+
+    async def emit(_kind, _detail):
+        pass
+
+    async def decline(_):
+        return False
+
+    report = await Workflow(config, request, scope, "test", emit, decline).run()
+    assert report["status"] == "completed"
+    finding = next(item for item in report["findings"] if item["code"] == "navigation")
+    assert finding["status"] == "confirmed"
+    assert finding["attempts"][0]["result"] == "reproduced"
+    assert finding["regression"]["validation"] == "syntax validated"
+
+
 async def test_sandbox_credentials_and_redirect(demo, tmp_path):
     from backend.app.schemas import Credentials
 
