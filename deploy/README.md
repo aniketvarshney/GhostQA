@@ -4,6 +4,14 @@
 
 In the [Render dashboard](https://dashboard.render.com/), create a **Blueprint** and select this repository. The root `render.yaml` provisions a free Docker web service and Render Postgres. Generate a password hash locally and paste the hash into the Blueprint prompt for `GHOSTQA_DEMO_PASSWORD_HASH`.
 
+On macOS, copy just the hash to your clipboard with this command. Enter your chosen password when prompted.
+
+```bash
+htpasswd -nB reviewer | cut -d: -f2- | tr -d '\r\n' | pbcopy
+```
+
+You can also generate a hash with Caddy.
+
 ```bash
 docker run --rm -it caddy:2-alpine caddy hash-password
 ```

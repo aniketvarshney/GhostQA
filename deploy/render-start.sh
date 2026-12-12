@@ -5,10 +5,16 @@ set -euo pipefail
 : "${GHOSTQA_DATABASE_URL:?Set the Render Postgres connection string}"
 : "${GHOSTQA_DEMO_PASSWORD_HASH:?Set the reviewer bcrypt password hash}"
 
-if [[ ! "$GHOSTQA_DEMO_PASSWORD_HASH" =~ ^\$2[aby]\$[0-9]{2}\$[./A-Za-z0-9]{53}$ ]]; then
-    echo "Set GHOSTQA_DEMO_PASSWORD_HASH to a Caddy bcrypt hash." >&2
+# Terminal tools can add a newline when copying a hash.
+hash="$GHOSTQA_DEMO_PASSWORD_HASH"
+hash="${hash#"${hash%%[![:space:]]*}"}"
+hash="${hash%"${hash##*[![:space:]]}"}"
+
+if [[ ! "$hash" =~ ^\$2[aby]\$[0-9]{2}\$[./A-Za-z0-9]{53}$ ]]; then
+    echo "Set GHOSTQA_DEMO_PASSWORD_HASH to the 60-character bcrypt hash only." >&2
     exit 1
 fi
+export GHOSTQA_DEMO_PASSWORD_HASH="$hash"
 
 export PORT="${PORT:-10000}"
 export GHOSTQA_DATABASE_URL="${GHOSTQA_DATABASE_URL/#postgresql:/postgresql+asyncpg:}"
